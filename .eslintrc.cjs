@@ -54,5 +54,13 @@ module.exports = {
         expect: 'readonly',
       },
     },
+    {
+      // Berkas pengujian: longgarkan aturan format & spread props untuk helper render.
+      files: ['**/*.test.{js,jsx}'],
+      rules: {
+        'object-curly-newline': 'off',
+        'react/jsx-props-no-spreading': 'off',
+      },
+    },
   ],
 };
