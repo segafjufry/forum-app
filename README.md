@@ -3,6 +3,10 @@
 Submission Dicoding: Membangun Aplikasi React dengan Redux.
 API: https://forum-api.dicoding.dev/v1/
 
+## 🚀 Live Demo
+
+**https://forum-app-green.vercel.app/**
+
 ## Menjalankan
 
 ```bash
