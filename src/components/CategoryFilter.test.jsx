@@ -17,7 +17,7 @@ describe('CategoryFilter component', () => {
   it('should show the all button and a button for every category', () => {
     render(<CategoryFilter categories={['react', 'redux']} selected="" onSelect={vi.fn()} />);
 
-    expect(screen.getByRole('button', { name: 'Semua' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'All' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '#react' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '#redux' })).toBeInTheDocument();
   });
