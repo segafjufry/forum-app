@@ -19,13 +19,40 @@ module.exports = {
       node: { extensions: ['.js', '.jsx'] },
     },
   },
-  ignorePatterns: ['dist', 'node_modules', '.eslintrc.cjs'],
+  ignorePatterns: [
+    'dist',
+    'node_modules',
+    'storybook-static',
+    'coverage',
+    '.eslintrc.cjs',
+  ],
   rules: {
     // Redux Toolkit memakai Immer, sehingga `state` boleh diubah langsung di reducer.
     'no-param-reassign': ['error', { props: true, ignorePropertyModificationsFor: ['state'] }],
     'import/no-extraneous-dependencies': [
       'error',
-      { devDependencies: ['vite.config.js'] },
+      {
+        devDependencies: [
+          'vite.config.js',
+          'cypress.config.js',
+          'cypress/**',
+          'src/setupTests.js',
+          '**/*.test.{js,jsx}',
+          '**/*.stories.{js,jsx}',
+        ],
+      },
     ],
   },
+  overrides: [
+    {
+      // Berkas E2E Cypress memakai global milik Cypress dan Mocha.
+      files: ['cypress/**/*.js'],
+      env: { mocha: true },
+      globals: {
+        cy: 'readonly',
+        Cypress: 'readonly',
+        expect: 'readonly',
+      },
+    },
+  ],
 };

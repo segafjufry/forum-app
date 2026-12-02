@@ -7,7 +7,14 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint . --ext js,jsx"
+    "lint": "eslint . --ext js,jsx",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "start-server-and-test dev http://localhost:5173 cy:run",
+    "cy:run": "cypress run",
+    "cy:open": "cypress open",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.2.7",
@@ -18,13 +25,25 @@
     "react-router-dom": "^6.26.2"
   },
   "devDependencies": {
+    "@storybook/addon-essentials": "^8.4.7",
+    "@storybook/react": "^8.4.7",
+    "@storybook/react-vite": "^8.4.7",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
     "@vitejs/plugin-react": "^4.3.1",
+    "cypress": "^13.15.2",
     "eslint": "^8.57.0",
     "eslint-config-airbnb": "^19.0.4",
     "eslint-plugin-import": "^2.29.1",
     "eslint-plugin-jsx-a11y": "^6.9.0",
     "eslint-plugin-react": "^7.35.0",
     "eslint-plugin-react-hooks": "^4.6.2",
-    "vite": "^5.4.2"
+    "jsdom": "^25.0.1",
+    "start-server-and-test": "^2.0.9",
+    "storybook": "^8.4.7",
+    "vite": "^5.4.2",
+    "vitest": "^2.1.8"
   }
 }

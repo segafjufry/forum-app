@@ -28,3 +28,33 @@ npm run build    # build produksi
 - Filter thread berdasarkan kategori (murni di sisi front-end)
 - Halaman leaderboard
 - Loading indicator
+
+## Pengujian
+
+```bash
+npm test          # unit + integration (Vitest + React Testing Library)
+npm run e2e       # End-to-End login (Cypress; dev server dijalankan otomatis)
+npm run cy:open   # Cypress dengan antarmuka
+npm run storybook # katalog komponen
+```
+
+- Setiap berkas pengujian diawali komentar skenario pengujian.
+- E2E memakai `cy.intercept`, jadi tidak membutuhkan akun sungguhan.
+- Ekosistem React yang dipakai: **Storybook** (stories komponen) dan **Cypress**.
+
+## CI/CD
+
+- **CI:** `.github/workflows/ci.yml` (GitHub Actions) menjalankan lint dan `npm test`
+  pada setiap pull request ke branch `master`. Nama check: `automation-test-job`.
+- **CD:** repository dihubungkan ke Vercel. `vercel.json` mengarahkan semua
+  rute ke `index.html` agar React Router berjalan.
+- **Branch protection:** branch `master` mewajibkan pull request dan check
+  `automation-test-job` lulus sebelum merge.
+
+## Screenshot bukti
+
+Letakkan di folder `screenshot/`:
+
+- `1_ci_check_error.png`
+- `2_ci_check_pass.png`
+- `3_branch_protection.png`

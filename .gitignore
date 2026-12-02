@@ -1,4 +1,8 @@
 node_modules
 dist
+storybook-static
+coverage
+cypress/videos
+cypress/screenshots
 .env
 .DS_Store
