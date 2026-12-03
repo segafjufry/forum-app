@@ -55,21 +55,23 @@ function fail(message, statusCode = 401) {
 describe('Login spec', () => {
   beforeEach(() => {
     cy.intercept('OPTIONS', `${API}/**`, { statusCode: 204, headers: CORS_HEADERS });
-    cy.intercept('GET', `${API}/users/me`, fail('Missing authentication'));
     cy.intercept('GET', `${API}/users`, success({ users: [fakeUser] }));
     cy.intercept('GET', `${API}/threads`, success({ threads: [fakeThread] }));
-
-    cy.visit('/login');
   });
 
   it('should display the login page correctly', () => {
+    cy.intercept('GET', `${API}/users/me`, fail('Missing authentication'));
+    cy.visit('/login');
+
     cy.get('input#email').should('be.visible');
     cy.get('input#password').should('be.visible');
     cy.contains('button', 'Masuk').should('be.visible');
   });
 
   it('should display an alert when the email or password is wrong', () => {
+    cy.intercept('GET', `${API}/users/me`, fail('Missing authentication'));
     cy.intercept('POST', `${API}/login`, fail('email or password is wrong'));
+    cy.visit('/login');
 
     cy.get('input#email').type('budi@example.com');
     cy.get('input#password').type('wrong-password');
@@ -79,8 +81,13 @@ describe('Login spec', () => {
   });
 
   it('should display the homepage with the user name when login is successful', () => {
-    cy.intercept('POST', `${API}/login`, success({ token: 'fake-token' }));
+    cy.intercept('GET', `${API}/users/me`, fail('Missing authentication')).as('preload');
+    cy.visit('/login');
+
+    cy.wait('@preload');
+
     cy.intercept('GET', `${API}/users/me`, success({ user: fakeUser }));
+    cy.intercept('POST', `${API}/login`, success({ token: 'fake-token' }));
 
     cy.get('input#email').type('budi@example.com');
     cy.get('input#password').type('secret123');
